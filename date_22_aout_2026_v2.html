@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Une petite surprise pour toi 💕</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd7e8,#fff7fa);color:#45182c;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
+.card{width:min(100%,520px);background:#ffffffed;border-radius:28px;padding:30px 22px;box-shadow:0 18px 55px #7d23451f;text-align:center;position:relative;z-index:2}
+.progress{height:8px;background:#f3d8e3;border-radius:99px;margin-bottom:22px;overflow:hidden}.bar{height:100%;background:#e83e75;width:0;transition:.35s}
+.emoji{font-size:50px}.question{font-size:26px;margin:10px 0}.sub{font-size:16px;line-height:1.5;color:#765363}
+.options{display:grid;gap:12px;margin-top:24px}
+.option{border:2px solid #f0cfdd;background:white;color:#542238;border-radius:16px;padding:15px;font-size:17px;cursor:pointer;transition:.18s}
+.option:hover{transform:translateY(-2px);border-color:#e83e75;background:#fff5f8}
+.option.selected{background:#e83e75;color:white;border-color:#e83e75}
+.next{margin-top:20px;border:0;border-radius:99px;padding:14px 30px;background:#e83e75;color:white;font-weight:bold;font-size:17px;cursor:pointer;display:none}
+.result{display:none}.date{font-size:24px;font-weight:bold;color:#d6336c;margin:18px 0}
+.heart{font-size:65px;animation:pulse 1.2s infinite}.small{font-size:14px;color:#8a6473}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.float{position:fixed;bottom:-30px;animation:up 7s linear infinite;opacity:.5;font-size:24px;z-index:1}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="floating"></div>
+<main class="card">
+  <section id="quiz">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="emoji" id="emoji">🌸</div>
+    <h1 class="question" id="question"></h1>
+    <p class="sub">Réponds honnêtement 😌❤️</p>
+    <div class="options" id="options"></div>
+    <button class="next" id="next">Suivant →</button>
+    <p class="small" id="count"></p>
+  </section>
+
+  <section class="result" id="result">
+    <div class="heart">💗</div>
+    <h1>Dernière question…</h1>
+    <p>Après toutes ces petites questions, j'en ai une très importante pour toi 🥹</p>
+    <div class="date">📅 22 août 2026</div>
+    <h2>Est-ce que tu veux venir à un date avec moi ? ❤️</h2>
+    <div class="options">
+      <button class="option" onclick="yes()">OUI ❤️</button>
+      <button class="option" onclick="no()">NON 😊</button>
+    </div>
+    <p id="finalMsg" class="sub"></p>
+  </section>
+</main>
+
+<script>
+const questions=[
+ {e:"🌸",q:"Comment tu vas aujourd'hui ?",a:["Très bien 😍","Ça va 😊","Bof 😕","Pas très bien 🥺"]},
+ {e:"☀️",q:"Comment s'est passée ta journée ?",a:["Super ! ✨","Bien 😊","Moyenne 😐","Difficile 🥺"]},
+ {e:"💭",q:"Tu as passé une bonne journée ?",a:["Oui ❤️","Plutôt oui","Pas vraiment","Non 😔"]},
+ {e:"🍽️",q:"Tu as bien mangé aujourd'hui ?",a:["Oui 😋","Un peu","Pas encore","Non 😭"]},
+ {e:"😴",q:"Tu es fatiguée ?",a:["Pas du tout 😎","Un peu","Beaucoup 🥱","Énormément 😭"]},
+ {e:"🎵",q:"Tu as eu un petit moment pour toi aujourd'hui ?",a:["Oui 🥰","Un peu","Pas vraiment","Non"]},
+ {e:"❤️",q:"Tu as souri aujourd'hui ?",a:["Oui beaucoup 😍","Quelques fois","Un peu","Pas assez 🥺"]},
+ {e:"🌹",q:"Est-ce que tu aimerais terminer ta journée avec une petite surprise ?",a:["Ouiii 😍","Pourquoi pas 👀","Je ne sais pas","Non 😅"]}
+];
+let i=0,chosen=false;
+const q=document.getElementById("question"),opts=document.getElementById("options"),next=document.getElementById("next"),bar=document.getElementById("bar"),count=document.getElementById("count"),emoji=document.getElementById("emoji");
+function render(){
+ const x=questions[i]; emoji.textContent=x.e;q.textContent=x.q;opts.innerHTML="";chosen=false;next.style.display="none";
+ x.a.forEach(t=>{const b=document.createElement("button");b.className="option";b.textContent=t;b.onclick=()=>{document.querySelectorAll(".option").forEach(z=>z.classList.remove("selected"));b.classList.add("selected");chosen=true;next.style.display="inline-block"};opts.appendChild(b)});
+ bar.style.width=((i)/questions.length*100)+"%";count.textContent=`Question ${i+1} sur ${questions.length}`;
+}
+next.onclick=()=>{if(!chosen)return;i++;if(i<questions.length)render();else{document.getElementById("quiz").style.display="none";document.getElementById("result").style.display="block"}};
+function yes(){document.getElementById("finalMsg").innerHTML="YEEEEES 😭❤️ Rendez-vous le <b>22 août 2026</b> ! 🌹✨";for(let j=0;j<35;j++)setTimeout(heart,j*50)}
+function no(){document.getElementById("finalMsg").textContent="D'accord 😊 Merci d'avoir répondu honnêtement ❤️";}
+function heart(){const h=document.createElement("div");h.textContent="❤️";h.style.position="fixed";h.style.left=Math.random()*100+"vw";h.style.top="90vh";h.style.fontSize=20+Math.random()*25+"px";h.style.transition="2.5s";document.body.appendChild(h);requestAnimationFrame(()=>{h.style.transform=`translateY(-${60+Math.random()*40}vh)`;h.style.opacity=0});setTimeout(()=>h.remove(),2600)}
+for(let j=0;j<15;j++){const h=document.createElement("div");h.className="float";h.textContent="💕";h.style.left=Math.random()*100+"vw";h.style.animationDelay=Math.random()*7+"s";document.getElementById("floating").appendChild(h)}
+render();
+</script>
+</body>
+</html>
